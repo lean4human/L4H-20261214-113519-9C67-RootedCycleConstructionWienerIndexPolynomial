@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C67-RootedCycleConstructionWienerIndexPolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "0c588cd91e6c91d5f37076063ca124ec3998e89f6236f778dbae5222f7e386dc",
+      "source": {
+        "revision": "386794609493a2aac8980f0e2157638862afd5b2",
+        "path": "README.md",
+        "sha256": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d",
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 5, Section 6, Equation 10, exact Wiener-index polynomial",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "The Wiener index of the original construction is $13122t^{10}-10206t^8+2754t^6-252t^4+6t^2$ for each integer $t\\ge1$.",
+          "title": "Exact Wiener-index polynomial for the rooted cycle construction",
+          "value": "The polynomial states the value shared by the connected graphs along each deletion sequence."
+        },
+        "zh": {
+          "statement": "对每个整数 $t\\ge1$，构造原图的维纳指数为 $13122t^{10}-10206t^8+2754t^6-252t^4+6t^2$。",
+          "title": "共根圈构造的维纳指数多项式",
+          "value": "该多项式给出每一删点序列中所有连通图共有的维纳指数。"
+        }
+      }
+    }
+  }
 }
