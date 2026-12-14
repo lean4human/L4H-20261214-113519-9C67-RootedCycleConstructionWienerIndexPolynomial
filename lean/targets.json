@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "0c588cd91e6c91d5f37076063ca124ec3998e89f6236f778dbae5222f7e386dc",
-      "source": {
-        "revision": "386794609493a2aac8980f0e2157638862afd5b2",
-        "path": "README.md",
-        "sha256": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 5, Section 6, Equation 10, exact Wiener-index polynomial",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "The Wiener index of the original construction is $13122t^{10}-10206t^8+2754t^6-252t^4+6t^2$ for each integer $t\\ge1$.",
@@ -35,7 +23,43 @@
           "title": "共根圈构造的维纳指数多项式",
           "value": "该多项式给出每一删点序列中所有连通图共有的维纳指数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "The Wiener index of the original construction is $13122t^{10}-10206t^8+2754t^6-252t^4+6t^2$ for each integer $t\\ge1$.",
+          "correspondence": "The polynomial states the value shared by the connected graphs along each deletion sequence.",
+          "definitions": "The source parameters and closed formulas use the same cycle size, deletion position and number of branches as the written constructions.",
+          "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+          "reviewer": "site-review-EBUr1XFZChhjxGbldArL3n2sZ9s04sd7apn_Y_0zpB8",
+          "scope": "Page 5, Section 6, Equation 10, exact Wiener-index polynomial",
+          "source_statement": "Substituting"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "882e27751d945ce79619d333708d16bdf19e4dfded0b6c5b349b8d38cee5fab7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b658558545e16cee24938899f12dbf2df035cd67f75f015707df58ae37c4b2a"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-386794609493a2aac8980f0e2157638862afd5b2",
+        "reviewer": "site-review-EBUr1XFZChhjxGbldArL3n2sZ9s04sd7apn_Y_0zpB8",
+        "source_sha256": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d",
+        "target_digest": "0c588cd91e6c91d5f37076063ca124ec3998e89f6236f778dbae5222f7e386dc"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 5, Section 6, Equation 10, exact Wiener-index polynomial",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "386794609493a2aac8980f0e2157638862afd5b2",
+        "sha256": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d"
+      },
+      "state": "ready",
+      "target_digest": "0c588cd91e6c91d5f37076063ca124ec3998e89f6236f778dbae5222f7e386dc"
     }
   }
 }

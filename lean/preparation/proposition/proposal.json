@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Substituting",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ, 0 < t →\n    let n := soltesGeneratedN t\n    let k := soltesGeneratedK t\n    let r := soltesGeneratedR t\n    (doubledWiener (bouquet (k := k) (n := n) (r := r)) : ℤ) = 2 * originalWiener t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-386794609493a2aac8980f0e2157638862afd5b2",
+  "reading": {
+    "en": {
+      "contribution": "The polynomial states the value shared by the connected graphs along each deletion sequence.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "The polynomial states the value shared by the connected graphs along each deletion sequence.",
+      "statement": "The Wiener index of the original construction is $13122t^{10}-10206t^8+2754t^6-252t^4+6t^2$ for each integer $t\\ge1$.",
+      "title": "Exact Wiener-index polynomial for the rooted cycle construction"
+    },
+    "zh": {
+      "contribution": "该多项式给出每一删点序列中所有连通图共有的维纳指数。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "该多项式给出每一删点序列中所有连通图共有的维纳指数。",
+      "statement": "对每个整数 $t\\ge1$，构造原图的维纳指数为 $13122t^{10}-10206t^8+2754t^6-252t^4+6t^2$。",
+      "title": "共根圈构造的维纳指数多项式"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C67-RootedCycleConstructionWienerIndexPolynomial",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "The Wiener index of the original construction is $13122t^{10}-10206t^8+2754t^6-252t^4+6t^2$ for each integer $t\\ge1$.",
+      "correspondence": "The polynomial states the value shared by the connected graphs along each deletion sequence.",
+      "definitions": "The source parameters and closed formulas use the same cycle size, deletion position and number of branches as the written constructions.",
+      "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+      "reviewer": "site-review-EBUr1XFZChhjxGbldArL3n2sZ9s04sd7apn_Y_0zpB8",
+      "scope": "Page 5, Section 6, Equation 10, exact Wiener-index polynomial",
+      "source_statement": "Substituting"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-386794609493a2aac8980f0e2157638862afd5b2",
+    "reviewer": "site-review-EBUr1XFZChhjxGbldArL3n2sZ9s04sd7apn_Y_0zpB8",
+    "source_sha256": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d",
+    "target_digest": "0c588cd91e6c91d5f37076063ca124ec3998e89f6236f778dbae5222f7e386dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 5, Section 6, Equation 10, exact Wiener-index polynomial",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "386794609493a2aac8980f0e2157638862afd5b2",
+    "sha256": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d"
+  },
+  "source_digest": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d",
+  "sources": {
+    "README.md": {
+      "sha256": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef soltesGeneratedN (t : ℕ) : ℕ := 18 * t^2\n\ndef soltesGeneratedK (t : ℕ) : ℕ := 3 * t^2 - 1\n\ndef soltesGeneratedR (t : ℕ) : ℕ := 6 * t^2\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\nabbrev BouquetVertex (k n r : ℕ) :=\n  Option ((Fin k × Fin (n-1)) ⊕ Fin r)\n\ndef bouquetAt {k n r : ℕ} (branch : Fin k) (j : Fin n) : BouquetVertex k n r :=\n  if atHub : j.val = 0 then none\n  else some (Sum.inl (branch,⟨j.val-1,by have := j.isLt; omega⟩))\n\ndef bouquet {k n r : ℕ} : SimpleGraph (BouquetVertex k n r) :=\n  SimpleGraph.fromEdgeSet {edge | \n    (∃ (branch : Fin k) (x y : Fin n), (cycleGraph n).Adj x y ∧\n      edge = s(bouquetAt branch x,bouquetAt branch y)) ∨\n    ∃ j : Fin r, edge = s(none,some (Sum.inr j))}\n\ndef originalWiener (t : ℤ) : ℤ :=\n  13122*t^10-10206*t^8+2754*t^6-252*t^4+6*t^2\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, 0 < t →\n    let n := soltesGeneratedN t\n    let k := soltesGeneratedK t\n    let r := soltesGeneratedR t\n    (doubledWiener (bouquet (k := k) (n := n) (r := r)) : ℤ) = 2 * originalWiener t\n",
+    "state": "preparing",
+    "target_digest": "0c588cd91e6c91d5f37076063ca124ec3998e89f6236f778dbae5222f7e386dc"
+  },
+  "target_id": "proposition"
+}
