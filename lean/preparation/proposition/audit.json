@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "t 等于一时原公式算出五千四百二十四，与第四十一顶点图的直接距离计算相符",
+      "clause": "source-claim",
+      "conclusion": "断言原图双倍距离和等于式十的两倍，包含各项正负号和幂次",
+      "definitions": "沿用式七的自然数图参数，将计算出的双倍距离和转为整数",
+      "dependencies": "使用 rooted gluing 的块分解、圈根传输和整数多项式运算",
+      "hypotheses": "t 正保证给定圈以及计数构造有效，并使公式中的减项可在整数表达",
+      "nonvacuity": "按式九独立代入参数并与式十比较，前七个参数值均一致",
+      "quantifiers": "量化每个正整数 t 的原始构造而非只限定表格中的参数",
+      "scope_and_credit": "第五页式十是初态精确指数，源里另有证明说明后续状态指数相等",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b658558545e16cee24938899f12dbf2df035cd67f75f015707df58ae37c4b2a",
+  "repository": "lean4human/L4H-20261214-113519-9C67-RootedCycleConstructionWienerIndexPolynomial",
+  "reviewer_operation": "site-review-EBUr1XFZChhjxGbldArL3n2sZ9s04sd7apn_Y_0zpB8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "量化每个正整数 t 的原始构造而非只限定表格中的参数。沿用式七的自然数图参数，将计算出的双倍距离和转为整数。t 正保证给定圈以及计数构造有效，并使公式中的减项可在整数表达。断言原图双倍距离和等于式十的两倍，包含各项正负号和幂次。t 等于一时原公式算出五千四百二十四，与第四十一顶点图的直接距离计算相符。按式九独立代入参数并与式十比较，前七个参数值均一致。使用 rooted gluing 的块分解、圈根传输和整数多项式运算。第五页式十是初态精确指数，源里另有证明说明后续状态指数相等",
+  "source_digest": "f06aea4a5dcdd00e916a2a2731fdc75074607f0eb838d4245b8e8a0780fc976d",
+  "target_id": "proposition"
+}
